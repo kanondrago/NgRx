@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
   selector: 'app-counter-button',
@@ -7,4 +7,9 @@ import { Component } from '@angular/core';
 })
 export class CounterButtonComponent {
 
+  @Output() counterEmission = new EventEmitter<string>();
+
+  public emission(value: string) {
+    this.counterEmission.emit(value);
+  }
 }
