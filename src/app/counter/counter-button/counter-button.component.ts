@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { decrement, increment, reset } from '../state/counter.action';
+import { CounterInterface } from '../state/counter.state';
 
 // type CounterAction = 'increment' | 'decrement' | 'reset';
 
@@ -11,9 +12,7 @@ import { decrement, increment, reset } from '../state/counter.action';
 })
 export class CounterButtonComponent {
 
-  constructor(private store: Store<{counter: {counter: number}}>) {
-
-  }
+  constructor(private store: Store<{counter: CounterInterface}>) {}
 
   onIncrement() {
     // dispatch the increment action

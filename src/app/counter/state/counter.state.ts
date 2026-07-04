@@ -1,5 +1,8 @@
 
+export interface CounterInterface {
+    counter: number,
+}
 
-export const initialState = {
+export const initialState: CounterInterface = {
     counter: 0,
 }
