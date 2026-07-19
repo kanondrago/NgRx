@@ -1,8 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { CounterInterface } from '../state/counter.state';
+import { CounterState } from '../state/counter.state';
 import { customIncrement, showToogle } from '../state/counter.action';
 import { Subscription } from 'rxjs';
+import { getToggle } from '../state/counter.selector';
 
 @Component({
   selector: 'app-custom-input',
@@ -14,13 +15,13 @@ export class CustomInputComponent implements OnInit, OnDestroy {
   toggle !: boolean;
   toggleSubs !: Subscription;
 
-  constructor(private store: Store<{counter: CounterInterface}>){}
+  constructor(private store: Store<{counter: CounterState}>){}
 
   ngOnInit(): void {
 
-    this.toggleSubs = this.store.select('counter').subscribe((resp: any) => {
+    this.toggleSubs = this.store.select(getToggle).subscribe((toggle: any) => {
       console.log('Toggle called in action ....');
-      this.toggle = resp.toggle;
+      this.toggle = toggle;
     })
 
   }

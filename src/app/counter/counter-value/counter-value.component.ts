@@ -2,7 +2,8 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Observable, Subscriber, Subscription } from 'rxjs';
 import { reset } from '../state/counter.action';
-import { CounterInterface } from '../state/counter.state';
+import { CounterState } from '../state/counter.state';
+import { getCounter } from '../state/counter.selector';
 
 @Component({
   selector: 'app-counter-value',
@@ -13,12 +14,12 @@ export class CounterValueComponent implements OnInit, OnDestroy {
   counter: number = 0;
   counterSub!: Subscription;
 
-  constructor(private store: Store<{counter: CounterInterface}>) {}
+  constructor(private store: Store<{counter: CounterState}>) {}
   
   ngOnInit(): void{
-    this.counterSub = this.store.select('counter').subscribe((state) => {
+    this.counterSub = this.store.select(getCounter).subscribe((counter) => {
       console.log('Counter called in action ....')
-      this.counter = state.counter;
+      this.counter = counter;
     })
   }
 

@@ -1,10 +1,10 @@
 
-export interface CounterInterface {
+export interface CounterState {
     counter: number,
-    toggle?: boolean,
+    toggle: boolean,
 }
 
-export const initialState: CounterInterface = {
+export const initialState: CounterState = {
     counter: 0,
     toggle: false,
 }
