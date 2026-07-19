@@ -1,6 +1,6 @@
 import { createReducer, on } from "@ngrx/store";
 import { initialState } from "./counter.state";
-import { customIncrement, decrement, increment, reset } from "./counter.action";
+import { customIncrement, decrement, increment, reset, showToogle } from "./counter.action";
 
 
 export const counterReducer = createReducer(
@@ -8,10 +8,16 @@ export const counterReducer = createReducer(
     on(increment, (state) => {return {...state, counter: state.counter+1}}),
     on(decrement, (state) => {return {...state, counter: state.counter-1}}),
     on(reset, (state) => {return {...state, counter: 0}}),
-    on(customIncrement, (state, action) => {
-        console.log('action => ',action)
+    on(customIncrement, (state, payload) => {
+        console.log('action => ',payload)
         return {
             ...state, 
-            counter: state.counter + action.value
-        }})
+            counter: state.counter + payload.value
+        }}),
+    on(showToogle, (state) => {
+        return {
+            ...state,
+            toggle: !state.toggle,
+        }
+    })
 )

@@ -1,9 +1,9 @@
 <div class="app-custom-value">
     <div class="toggle-btn-container">
-        <button class="toggle-btn">+</button>
+        <button (click)="onToggleVisible()" class="toggle-btn">{{toggle ? '-':'+'}}</button>
     </div>
 
-    <div class="custom-input-container">
+    <div *ngIf="toggle" class="custom-input-container">
         <input type="text" [(ngModel)]="customValue">
         <button class="btn-increment-by" (click) = "onCustomValueButtonClicked()">
             Increment By

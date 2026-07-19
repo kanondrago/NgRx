@@ -17,6 +17,7 @@ export class CounterValueComponent implements OnInit, OnDestroy {
   
   ngOnInit(): void{
     this.counterSub = this.store.select('counter').subscribe((state) => {
+      console.log('Counter called in action ....')
       this.counter = state.counter;
     })
   }
